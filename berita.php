@@ -8,12 +8,17 @@ $hasId = isset($_GET['id']);
 $selected = null;
 $allNews = [];
 
-if ($hasId) {
-    $stmt = $pdo->prepare('SELECT * FROM informasi WHERE id_informasi = ?');
-    $stmt->execute([(int)$_GET['id']]);
-    $selected = $stmt->fetch();
-} else {
-    $allNews = $pdo->query('SELECT * FROM informasi ORDER BY tanggal DESC, id_informasi DESC')->fetchAll();
+try {
+    if ($hasId) {
+        $stmt = $pdo->prepare('SELECT * FROM informasi WHERE id_informasi = ?');
+        $stmt->execute([(int)$_GET['id']]);
+        $selected = $stmt->fetch();
+    } else {
+        $allNews = $pdo->query('SELECT * FROM informasi ORDER BY tanggal DESC, id_informasi DESC')->fetchAll();
+    }
+} catch (Throwable $e) {
+    $selected = null;
+    $allNews = [];
 }
 ?>
 
@@ -79,8 +84,8 @@ if ($hasId) {
                   <small class="text-secondary"><?= e(date('d M Y', strtotime($item['tanggal']))) ?></small>
                 </div>
                 <h5 class="fw-bold mb-2" style="color:var(--primary);"><?= e($item['judul']) ?></h5>
-                <p class="text-secondary small flex-grow-1 mb-3"><?= e(mb_strimwidth($item['isi'], 0, 140, '...')) ?></p>
-                <a href="berita.php?id=<?= (int)$item['id_informasi'] ?>" class="fw-semibold small text-decoration-none">Baca Selengkapnya &rarr;</a>
+                <p class="text-secondary small flex-grow-1 mb-3"><?= e(str_limit($item['isi'], 140)) ?></p>
+                <a href="berita.php?id=<?= (int)$item['id_informasi'] ?>" class="btn btn-outline-clean btn-sm align-self-start px-3">Baca Selengkapnya &rarr;</a>
               </div>
             </div>
           </div>

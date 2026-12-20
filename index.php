@@ -175,7 +175,7 @@ try {
                 <small class="text-secondary"><?= e(date('d M Y', strtotime($b['tanggal']))) ?></small>
               </div>
               <h5 class="fw-bold mb-2" style="font-size:1.05rem;line-height:1.38;"><?= e($b['judul']) ?></h5>
-              <p class="text-secondary small flex-grow-1 mb-3"><?= e(mb_strimwidth($b['isi'], 0, 120, '...')) ?></p>
+              <p class="text-secondary small flex-grow-1 mb-3"><?= e(str_limit($b['isi'], 120)) ?></p>
               <a href="berita.php?id=<?= (int)$b['id_informasi'] ?>" class="fw-semibold small text-decoration-none" style="color:var(--primary);">Baca Selengkapnya &rarr;</a>
             </div>
           </div>

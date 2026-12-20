@@ -48,21 +48,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <style>
     body {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background: radial-gradient(circle at 80% 15%, rgba(37, 99, 235, 0.08), transparent 45%), #f8fafc;
+      background:
+        radial-gradient(circle at 82% 16%, rgba(37, 99, 235, 0.1), transparent 44%),
+        radial-gradient(circle at 14% 84%, rgba(14, 165, 233, 0.08), transparent 40%),
+        #f4f7fb;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
+      -webkit-font-smoothing: antialiased;
     }
     .login-card {
-      max-width: 420px;
+      max-width: 430px;
       width: 100%;
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 18px;
-      padding: 36px;
-      box-shadow: 0 14px 36px rgba(15, 41, 66, 0.07);
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(15, 23, 42, 0.07);
+      border-radius: 24px;
+      padding: 40px 36px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+    }
+    .form-control {
+      border-radius: 12px;
+      border-color: #dbe3ee;
+      padding: 10px 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-control:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+    .btn-login {
+      background: linear-gradient(135deg, #0b1f33 0%, #1a436e 100%);
+      border: none;
+      box-shadow: 0 8px 20px rgba(11, 31, 51, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(11, 31, 51, 0.28);
     }
   </style>
 </head>
@@ -88,7 +112,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <label class="form-label small fw-semibold">Password</label>
       <input type="password" name="password" class="form-control rounded-3" required placeholder="Masukkan password">
     </div>
-    <button type="submit" class="btn w-100 rounded-pill py-2 fw-semibold text-white" style="background:#0f2942;">
+    <button type="submit" class="btn btn-login w-100 rounded-pill py-2 fw-semibold text-white">
       Masuk ke Dashboard Admin
     </button>
   </form>

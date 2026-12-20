@@ -8,6 +8,15 @@ function e(?string $value): string
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 
+function str_limit(?string $value, int $limit = 140): string
+{
+    $text = (string)$value;
+    if (function_exists('mb_strimwidth')) {
+        return mb_strimwidth($text, 0, $limit, '...');
+    }
+    return strlen($text) > $limit ? substr($text, 0, $limit - 3) . '...' : $text;
+}
+
 function current_user(): ?array
 {
     return $_SESSION['user'] ?? null;
