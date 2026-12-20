@@ -3,6 +3,11 @@ if (isset($_GET['debug'])) {
     ini_set('display_errors', '1');
     ini_set('display_startup_errors', '1');
     error_reporting(E_ALL);
+    set_exception_handler(function (Throwable $e) {
+        echo '<pre style="background:#fff;color:#b91c1c;padding:20px;font-family:monospace;">UNCAUGHT ERROR: '
+            . htmlspecialchars($e->getMessage() . "\nIn " . $e->getFile() . ':' . $e->getLine())
+            . '</pre>';
+    });
 }
 // Konfigurasi Koneksi Database MySQL (PDO) — Otomatis mendeteksi Laragon lokal vs Hosting InfinityFree
 $httpHost = $_SERVER['HTTP_HOST'] ?? '';
