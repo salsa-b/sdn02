@@ -1,4 +1,9 @@
 <?php
+if (isset($_GET['debug'])) {
+    ini_set('display_errors', '1');
+    ini_set('display_startup_errors', '1');
+    error_reporting(E_ALL);
+}
 // Konfigurasi Koneksi Database MySQL (PDO) — Otomatis mendeteksi Laragon lokal vs Hosting InfinityFree
 $httpHost = $_SERVER['HTTP_HOST'] ?? '';
 $isLocal = PHP_SAPI === 'cli'
